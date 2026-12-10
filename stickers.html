@@ -10,9 +10,10 @@
 @media print{@page{margin:0.25in}body{background:white}.sitehead,h1,.intro,.controls,.fine{display:none!important}main{padding:0;max-width:none}.sheet{padding:0;border:0;box-shadow:none;overflow:visible}.sticker{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}}
 .contact-editor{display:flex;flex-direction:column;gap:7px;margin:0 0 20px;max-width:560px}.contact-editor[hidden]{display:none}.contact-editor textarea{font:inherit;padding:10px;border:1px solid #b4cbd5;border-radius:8px;resize:vertical}.contact-editor small{color:#516c7a}.contact-text{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;font-weight:700;line-height:1.2}.contact[hidden]{display:none}.contact-editor #contact-warning{color:#9b341b}.sticker[data-size="4x6"] .contact{padding-top:3px}.sticker[data-size="4x6"] .contacttitle{flex:none}
 @media print{.contact-editor{display:none!important}}
+.contact-text{text-align:center}.print-help{font-size:14px;line-height:1.5;color:#516c7a;display:none}@media (hover:none) and (pointer:coarse){.print-help{display:block}}@media print{.print-help{display:none!important}}
 </style></head><body><header class="sitehead"><b>📡 Discover MeshCore</b><nav><a href="index.html">Home</a> · <a href="found.html">Found a repeater?</a></nav></header>
 <main><h1>Printable MeshCore Repeater Stickers</h1><p class="intro">A universal identification label for community radio repeaters. Choose a size, then print at <strong>Actual Size / 100%</strong> with background graphics enabled. The QR code points to our public explanation page. Operators may add their own contact details to the 4 × 6 inch label; no registration is needed.</p>
-<div class="controls"><label for="size">Sticker size:</label><select id="size"><option value="4x6">4 × 6 inches</option><option value="3x4">3 × 4 inches</option><option value="2x3">2 × 3 inches</option></select><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="controls"><label for="size">Sticker size:</label><select id="size"><option value="4x6">4 × 6 inches</option><option value="3x4">3 × 4 inches</option><option value="2x3">2 × 3 inches</option></select><button type="button" id="print-label">Print / Save as PDF</button></div><p class="print-help" id="print-help">On iPhone or iPad, if the print button does not open the print dialog, open this page in Safari, tap Share, then Print. To save a PDF, open the print preview and use Share → Save to Files.</p>
 <div class="contact-editor" id="contact-editor"><label for="contact-input"><strong>Personalized operator contact information (optional)</strong></label><textarea id="contact-input" rows="2" maxlength="120" placeholder="Name or group&#10;Phone, email or website"></textarea><small id="contact-help">Enter up to two short lines. Your text appears on the label as you type and stays in your browser until you leave or reload this page.</small><small id="contact-warning" role="status"></small></div>
 <div class="sheet"><article class="sticker" id="sticker" data-size="4x6" aria-label="MeshCore repeater identification sticker">
 <div class="brand"><div class="tower" aria-hidden="true">📡</div><div><div class="brandname">Mesh<span>Core</span></div><div class="sub">COMMUNITY COMMUNICATIONS</div></div><div class="tagline">OFF-GRID<br>EMERGENCY<br>TEXT NETWORK</div></div>
@@ -27,7 +28,7 @@
 <path d="M46 20Q55 11 64 20 M40 15Q55 -1 70 15" stroke="#147ac4" stroke-width="2.5"/>
 </g></svg><div class="explain">This device relays low-power radio messages between MeshCore users, helping keep our community connected when cell service, internet, or power may be unavailable.</div></div><div class="qrpanel"><img alt="QR code to the Found a Repeater information page" src="images/repeater-qr.svg"><p>Scan to learn more about MeshCore<small>drgalaxy-gm.github.io</small></p></div></div>
 <div class="benefits"><div><b>✚</b>Supports public safety</div><div><b>♟</b>Community resource</div><div><b>⚡</b>Low power</div><div><b>🌿</b>Please leave in place</div></div>
-<div class="contact"><div class="contacttitle">Operator Contact<br>(Optional)</div><div class="contact-text" id="contact-text"></div></div>
+<div class="contact"><div class="contact-text" id="contact-text"></div></div>
 </article></div>
 <p class="fine">Independent community educational project, not an official emergency service. This label describes a standard purpose-built MeshCore repeater; it does not independently verify any particular device. QR code artwork is hosted directly on this website, so the sticker can be printed without a third-party QR service. For outdoor use, print on weatherproof, UV-resistant label stock.</p></main>
 <script>
@@ -47,8 +48,11 @@ function updateLabel(){
 }
 input.addEventListener('input',updateLabel);
 size.addEventListener('change',updateLabel);
-window.addEventListener('beforeprint',updateLabel);
-document.querySelector('.controls button').onclick=function(){updateLabel();if(warning.textContent){input.focus();return;}window.print();};
+document.getElementById('print-label').addEventListener('click',function(){
+ if(warning.textContent){input.focus();return;}
+ try{window.print();}catch(e){document.getElementById('print-help').style.display='block';}
+ document.getElementById('print-help').style.display='block';
+});
 updateLabel();
 </script>
 </body></html>
