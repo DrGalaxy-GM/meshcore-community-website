@@ -8,9 +8,12 @@
 .sticker[data-size="2x3"]{width:3in;height:2in;border-width:3px;border-radius:12px;padding:4px 6px;gap:2px}.sticker[data-size="2x3"] .tower{font-size:18px}.sticker[data-size="2x3"] .brandname{font-size:17px;letter-spacing:-1px}.sticker[data-size="2x3"] .sub{font-size:5px;letter-spacing:0}.sticker[data-size="2x3"] .tagline{font-size:7px;padding-left:4px}.sticker[data-size="2x3"] .banner strong{font-size:15px}.sticker[data-size="2x3"] .banner em{font-size:6px}.sticker[data-size="2x3"] .repeater-art{width:26px;height:47px}.sticker[data-size="2x3"] .explain-wrap{gap:3px}.sticker[data-size="2x3"] .explain{font-size:7px}.sticker[data-size="2x3"] .qrpanel{padding-left:5px;gap:4px}.sticker[data-size="2x3"] .qrpanel img{width:46px;height:46px}.sticker[data-size="2x3"] .qrpanel p{font-size:7px}.sticker[data-size="2x3"] .qrpanel small{font-size:5px}.sticker[data-size="2x3"] .benefits div{font-size:5px}.sticker[data-size="2x3"] .benefits b{font-size:9px}.sticker[data-size="2x3"] .contacttitle{min-width:54px;font-size:6px;padding:2px}.sticker[data-size="2x3"] .lines{font-size:6px}.sticker[data-size="2x3"] .lines div{margin:0}.sticker[data-size="2x3"] .line{min-height:7px}
 .sticker[data-size="3x4"] .contact,.sticker[data-size="2x3"] .contact{display:none}
 @media print{@page{margin:0.25in}body{background:white}.sitehead,h1,.intro,.controls,.fine{display:none!important}main{padding:0;max-width:none}.sheet{padding:0;border:0;box-shadow:none;overflow:visible}.sticker{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}}
+.contact-editor{display:flex;flex-direction:column;gap:7px;margin:0 0 20px;max-width:560px}.contact-editor[hidden]{display:none}.contact-editor textarea{font:inherit;padding:10px;border:1px solid #b4cbd5;border-radius:8px;resize:vertical}.contact-editor small{color:#516c7a}.contact-text{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;font-weight:700;line-height:1.2}.contact[hidden]{display:none}.contact-editor #contact-warning{color:#9b341b}.sticker[data-size="4x6"] .contact{padding-top:3px}.sticker[data-size="4x6"] .contacttitle{flex:none}
+@media print{.contact-editor{display:none!important}}
 </style></head><body><header class="sitehead"><b>📡 Discover MeshCore</b><nav><a href="index.html">Home</a> · <a href="found.html">Found a repeater?</a></nav></header>
-<main><h1>Printable MeshCore Repeater Stickers</h1><p class="intro">A universal identification label for community radio repeaters. Choose a size, then print at <strong>Actual Size / 100%</strong> with background graphics enabled. The QR code points to our public explanation page. Operators may add their own contact details; no registration is needed.</p>
+<main><h1>Printable MeshCore Repeater Stickers</h1><p class="intro">A universal identification label for community radio repeaters. Choose a size, then print at <strong>Actual Size / 100%</strong> with background graphics enabled. The QR code points to our public explanation page. Operators may add their own contact details to the 4 × 6 inch label; no registration is needed.</p>
 <div class="controls"><label for="size">Sticker size:</label><select id="size"><option value="4x6">4 × 6 inches</option><option value="3x4">3 × 4 inches</option><option value="2x3">2 × 3 inches</option></select><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="contact-editor" id="contact-editor"><label for="contact-input"><strong>Personalized operator contact information (optional)</strong></label><textarea id="contact-input" rows="2" maxlength="120" placeholder="Name or group&#10;Phone, email or website"></textarea><small id="contact-help">Enter up to two short lines. Your text appears on the label as you type and stays in your browser until you leave or reload this page.</small><small id="contact-warning" role="status"></small></div>
 <div class="sheet"><article class="sticker" id="sticker" data-size="4x6" aria-label="MeshCore repeater identification sticker">
 <div class="brand"><div class="tower" aria-hidden="true">📡</div><div><div class="brandname">Mesh<span>Core</span></div><div class="sub">COMMUNITY COMMUNICATIONS</div></div><div class="tagline">OFF-GRID<br>EMERGENCY<br>TEXT NETWORK</div></div>
 <div class="banner"><strong>MESHCORE REPEATER</strong><em>NOT A CAMERA · NOT A MICROPHONE · NOT A LICENSE PLATE READER</em></div>
@@ -24,8 +27,28 @@
 <path d="M46 20Q55 11 64 20 M40 15Q55 -1 70 15" stroke="#147ac4" stroke-width="2.5"/>
 </g></svg><div class="explain">This device relays low-power radio messages between MeshCore users, helping keep our community connected when cell service, internet, or power may be unavailable.</div></div><div class="qrpanel"><img alt="QR code to the Found a Repeater information page" src="images/repeater-qr.svg"><p>Scan to learn more about MeshCore<small>drgalaxy-gm.github.io</small></p></div></div>
 <div class="benefits"><div><b>✚</b>Supports public safety</div><div><b>♟</b>Community resource</div><div><b>⚡</b>Low power</div><div><b>🌿</b>Please leave in place</div></div>
-<div class="contact"><div class="contacttitle">Operator Contact<br>(Optional)</div><div class="lines"><div>Name / Group: <span class="line"></span></div><div>Phone / Email / Website: <span class="line"></span></div></div></div>
+<div class="contact"><div class="contacttitle">Operator Contact<br>(Optional)</div><div class="contact-text" id="contact-text"></div></div>
 </article></div>
 <p class="fine">Independent community educational project, not an official emergency service. This label describes a standard purpose-built MeshCore repeater; it does not independently verify any particular device. QR code artwork is hosted directly on this website, so the sticker can be printed without a third-party QR service. For outdoor use, print on weatherproof, UV-resistant label stock.</p></main>
-<script>document.getElementById('size').addEventListener('change',e=>{document.getElementById('sticker').dataset.size=e.target.value})</script>
+<script>
+const size=document.getElementById('size'), sticker=document.getElementById('sticker'), input=document.getElementById('contact-input'), editor=document.getElementById('contact-editor'), output=document.getElementById('contact-text'), contact=output.parentElement, warning=document.getElementById('contact-warning');
+function updateLabel(){
+ sticker.dataset.size=size.value;
+ editor.hidden=size.value!=='4x6';
+ const value=input.value.trim();
+ output.textContent=value;
+ contact.hidden=!value;
+ output.style.fontSize='12px';
+ if(size.value==='4x6' && value){
+  let font=12;
+  while(output.offsetHeight>32 && font>9){font--;output.style.fontSize=font+'px';}
+  warning.textContent=output.offsetHeight>32?'Please shorten your contact information to keep the label readable.':'';
+ }else{warning.textContent='';}
+}
+input.addEventListener('input',updateLabel);
+size.addEventListener('change',updateLabel);
+window.addEventListener('beforeprint',updateLabel);
+document.querySelector('.controls button').onclick=function(){updateLabel();if(warning.textContent){input.focus();return;}window.print();};
+updateLabel();
+</script>
 </body></html>
